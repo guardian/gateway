@@ -1,5 +1,6 @@
 import {
 	Hide,
+	Link,
 	LinkButton,
 	SvgDownload,
 } from '@guardian/source/react-components';
@@ -16,7 +17,6 @@ import {
 	remSpace,
 	textSansBold12,
 } from '@guardian/source/foundations';
-import { Link } from '@/email/components/Link';
 
 interface DownloadAppCtaProps {
 	title: string;
