@@ -17,17 +17,18 @@ import {
 	remSpace,
 	textSansBold12,
 } from '@guardian/source/foundations';
+import { AppName } from '@/shared/lib/appNameUtils';
 
 interface DownloadAppCtaProps {
-	title: string;
+	appName: Extract<AppName, 'Guardian' | 'Feast'>;
 }
 
 interface QrCodeProps {
-	title: string;
+	appName: Extract<AppName, 'Guardian' | 'Feast'>;
 }
 
 interface DownloadButtonProps {
-	title: string;
+	appName: Extract<AppName, 'Guardian' | 'Feast'>;
 }
 
 const GUARDIAN_APP_LINK = 'https://guardian.go.link/home?adj_t=23c4pq34';
@@ -77,14 +78,12 @@ const appleStoreButtonStyles = css`
 	justify-content: flex-end;
 `;
 
-const DownloadButton = ({ title }: DownloadButtonProps) => {
+const DownloadButton = ({ appName }: DownloadButtonProps) => {
 	return (
 		<>
 			<Hide from="tablet">
 				<LinkButton
-					href={
-						title === 'The Guardian app' ? GUARDIAN_APP_LINK : FEAST_APP_LINK
-					}
+					href={appName === 'Guardian' ? GUARDIAN_APP_LINK : FEAST_APP_LINK}
 					priority="primary"
 					size="xsmall"
 					type="button"
@@ -98,9 +97,7 @@ const DownloadButton = ({ title }: DownloadButtonProps) => {
 			</Hide>
 			<Hide until="tablet">
 				<LinkButton
-					href={
-						title === 'The Guardian app' ? GUARDIAN_APP_LINK : FEAST_APP_LINK
-					}
+					href={appName === 'Guardian' ? GUARDIAN_APP_LINK : FEAST_APP_LINK}
 					priority="primary"
 					size="small"
 					type="button"
@@ -116,12 +113,10 @@ const DownloadButton = ({ title }: DownloadButtonProps) => {
 	);
 };
 
-const AppleStoreButton = ({ title }: DownloadButtonProps) => {
+const AppleStoreButton = ({ appName }: DownloadButtonProps) => {
 	return (
 		<div css={appleStoreButtonStyles}>
-			<Link
-				href={title === 'The Guardian app' ? GUARDIAN_APP_LINK : FEAST_APP_LINK}
-			>
+			<Link href={appName === 'Guardian' ? GUARDIAN_APP_LINK : FEAST_APP_LINK}>
 				<img
 					css={css`
 						width: 120px;
@@ -135,16 +130,14 @@ const AppleStoreButton = ({ title }: DownloadButtonProps) => {
 	);
 };
 
-const GoogleStoreButton = ({ title }: DownloadButtonProps) => {
+const GoogleStoreButton = ({ appName }: DownloadButtonProps) => {
 	return (
 		<div
 			css={css`
 				grid-area: google_play_button;
 			`}
 		>
-			<Link
-				href={title === 'The Guardian app' ? GUARDIAN_APP_LINK : FEAST_APP_LINK}
-			>
+			<Link href={appName === 'Guardian' ? GUARDIAN_APP_LINK : FEAST_APP_LINK}>
 				<img
 					css={css`
 						width: 120px;
@@ -158,7 +151,7 @@ const GoogleStoreButton = ({ title }: DownloadButtonProps) => {
 	);
 };
 
-const QrCode = ({ title }: QrCodeProps) => {
+const QrCode = ({ appName }: QrCodeProps) => {
 	return (
 		<div css={qrCodeStyles}>
 			<figure className="qr_code" css={qrCodeImageStyles}>
@@ -168,8 +161,8 @@ const QrCode = ({ title }: QrCodeProps) => {
 						height: 74px;
 						align-self: center;
 					`}
-					alt={`Scan to get the Guardian ${title === 'Guardian Feast app' ? 'Feast' : ''} app`}
-					src={title === 'The Guardian app' ? GUARDIAN_QR_CODE : FEAST_QR_CODE}
+					alt={`Scan to get the Guardian ${appName === 'Feast' ? 'Feast' : ''} app`}
+					src={appName === 'Guardian' ? GUARDIAN_QR_CODE : FEAST_QR_CODE}
 				/>
 				<figcaption>Scan to get the App</figcaption>
 			</figure>
@@ -177,24 +170,24 @@ const QrCode = ({ title }: QrCodeProps) => {
 	);
 };
 
-export const DownloadAppCta = ({ title }: DownloadAppCtaProps) => {
+export const DownloadAppCta = ({ appName }: DownloadAppCtaProps) => {
 	const device = detectDevice();
 
 	if (device === 'mobile') {
-		return <DownloadButton title={title} />;
+		return <DownloadButton appName={appName} />;
 	}
 
 	return (
 		<>
 			<Hide from="desktop">
-				<DownloadButton title={title} />
+				<DownloadButton appName={appName} />
 			</Hide>
 
 			<Hide until="desktop">
 				<div css={styles}>
-					<AppleStoreButton title={title} />
-					<GoogleStoreButton title={title} />
-					<QrCode title={title} />
+					<AppleStoreButton appName={appName} />
+					<GoogleStoreButton appName={appName} />
+					<QrCode appName={appName} />
 				</div>
 			</Hide>
 		</>

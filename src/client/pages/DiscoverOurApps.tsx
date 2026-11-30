@@ -17,14 +17,14 @@ export const DiscoverOurApps = () => {
 				title={GUARDIAN_APP_TITLE}
 				description="Get the stuff you want, when you want it — news, sport, podcasts, puzzles and more."
 				backgroundColour="#E1EAF7"
-				cta={<DownloadAppCta title={GUARDIAN_APP_TITLE} />}
+				cta={<DownloadAppCta appName="Guardian" />}
 				image={<RectangleOnboardingImage path={GUARDIAN_APP} />}
 			/>
 			<OnboardingCard
 				title={FEAST_APP_TITLE}
 				description="Your most useful kitchen utensil, with more than 7,000 recipes and smart, exclusive cooking features."
 				backgroundColour="#E1E5D5"
-				cta={<DownloadAppCta title={FEAST_APP_TITLE} />}
+				cta={<DownloadAppCta appName="Feast" />}
 				image={<RectangleOnboardingImage path={FEAST_APP} />}
 			/>
 		</OnboardingSection>
