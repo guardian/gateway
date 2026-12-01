@@ -116,7 +116,7 @@
 		"@guardian/source": "12.2.1",
 		"@guardian/source-development-kitchen": "28.1.0",
 		"@okta/jwt-verifier": "4.0.2",
-		"@smithy/node-http-handler": "4.12.1",
+		"@smithy/node-http-handler": "4.14.2",
 		"awesome-debounce-promise": "2.1.0",
 		"body-parser": "2.4.0",
 		"bowser": "2.15.1",
