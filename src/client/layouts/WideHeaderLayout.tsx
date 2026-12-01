@@ -1,5 +1,5 @@
 import React from 'react';
-import { OnboardingFlowLightTheme } from '../styles/Theme';
+import { getTheme } from '../styles/Theme';
 import { css } from '@emotion/react';
 import { CONTAINER_GAP, LAYOUT_WIDTH_NARROW } from '../models/Style';
 import {
@@ -120,7 +120,7 @@ export const WideHeaderLayout = ({
 	return (
 		<>
 			{/* This will be changed back to getTheme('onboarding') once we have an onboarding dark theme */}
-			<OnboardingFlowLightTheme />
+			{getTheme('onboarding')}
 			<div css={containerStyles}>
 				<div css={headerStyles}>
 					<MinimalHeader />

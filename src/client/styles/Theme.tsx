@@ -2,7 +2,7 @@ import React from 'react';
 import { Global, css } from '@emotion/react';
 import { palette } from '@guardian/source/foundations';
 
-export type OverrideTheme = 'iframe-light' | 'onboarding-light';
+export type OverrideTheme = 'iframe-light' | 'onboarding';
 const lightTheme = css`
 	--color-background: ${palette.neutral[100]};
 	--color-logo: ${palette.brand[400]};
@@ -165,7 +165,7 @@ export const IframeLightTheme = () => {
 	);
 };
 
-export const OnboardingFlowLightTheme = () => {
+export const OnboardingFlowTheme = () => {
 	return (
 		<Global
 			styles={css`
@@ -199,8 +199,8 @@ export const getTheme = (overrideTheme?: OverrideTheme) => {
 	switch (overrideTheme) {
 		case 'iframe-light':
 			return <IframeLightTheme />;
-		case 'onboarding-light':
-			return <OnboardingFlowLightTheme />;
+		case 'onboarding':
+			return <OnboardingFlowTheme />;
 		default:
 			return <Theme />;
 	}
