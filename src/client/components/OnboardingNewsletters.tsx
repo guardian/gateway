@@ -72,6 +72,9 @@ const onboardingCardContainerStyles = css`
 
 const dividerStylesOverrides = css`
 	margin-top: 0px;
+	background-color: var(--color-divider);
+	margin: 0;
+	width: 100%;
 `;
 
 const guardianSansText = css`
