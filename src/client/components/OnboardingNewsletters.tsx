@@ -20,6 +20,7 @@ import { SATURDAY_EDITION_SMALL_SQUARE_IMAGE } from '../assets/newsletters';
 import { NEWSLETTER_IMAGES } from '../models/Newsletter';
 import { RoundOnboardingImage } from './OnboardingImage';
 import { OnboardingButton } from './OnboardingButton';
+import { getTheme } from '../styles/Theme';
 
 const NEWSLETTERS: NewsLetter[] = [
 	{
@@ -127,6 +128,7 @@ export const OnboardingNewsletters = () => {
 			header="Explore more newsletters"
 			subHeader="Sign up to our newsletters and get exclusive Guardian journalism straight to your inbox."
 		>
+			{getTheme('onboarding')}
 			<Divider
 				cssOverrides={dividerStylesOverrides}
 				size="full"
