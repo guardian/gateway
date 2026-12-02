@@ -4,6 +4,7 @@ import request from 'supertest';
 const mockBodyFormFieldsToRegistrationConsents = jest.fn();
 const automaticallyOptinUSNewslettersAndConsents = jest.fn();
 const mockRequestStateHasOAuthTokens = jest.fn();
+const mockUpdateNewsletters = jest.fn();
 const mockGetUserConsentsForPage = jest.fn(
 	(pageConsents: unknown, accessToken: unknown) => {},
 );
@@ -16,6 +17,10 @@ jest.mock('@/server/lib/middleware/requestState', () => ({
 jest.mock('@/server/lib/idapi/consents', () => ({
 	getUserConsentsForPage: (pageConsents: unknown, accessToken: unknown) =>
 		mockGetUserConsentsForPage(pageConsents, accessToken),
+}));
+
+jest.mock('@/server/lib/idapi/newsletters', () => ({
+	update: (...args: unknown[]) => mockUpdateNewsletters(...args),
 }));
 
 jest.mock('@/server/lib/trackMetric', () => ({
@@ -68,6 +73,9 @@ jest.mock('@/server/lib/middleware/login', () => ({
 				typeof req.query.clientId === 'string' ? req.query.clientId : undefined,
 			newOnboardingFlow: parseBooleanQuery(req.query.newOnboardingFlow),
 		};
+
+		/* eslint-disable-next-line functional/immutable-data -- test-only middleware setup */
+		res.locals.oauthState = { accessToken: { toString: () => 'test-token' } };
 
 		next();
 	},
@@ -254,5 +262,49 @@ describe('GET /welcome/review', () => {
 
 		expect(mockRequestStateHasOAuthTokens).toHaveBeenCalled();
 		expect(response.status).toBe(200);
+	});
+});
+
+describe('POST /welcome/onboarding/newsletter', () => {
+	beforeEach(() => {
+		jest.clearAllMocks();
+	});
+
+	test('redirects to sign in when there are no oauth tokens', async () => {
+		mockRequestStateHasOAuthTokens.mockReturnValue(false);
+
+		const response = await request(getApp())
+			.post('/welcome/onboarding/newsletter')
+			.send({ newsletterId: '4156' });
+
+		expect(response.status).toBe(303);
+		expect(mockUpdateNewsletters).not.toHaveBeenCalled();
+	});
+
+	test('subscribes the user to the newsletter and returns 200', async () => {
+		mockRequestStateHasOAuthTokens.mockReturnValue(true);
+		mockUpdateNewsletters.mockResolvedValue(undefined);
+
+		const response = await request(getApp())
+			.post('/welcome/onboarding/newsletter')
+			.type('form')
+			.send({ newsletterId: '4156' });
+
+		expect(response.status).toBe(200);
+		expect(mockUpdateNewsletters).toHaveBeenCalledWith({
+			accessToken: 'test-token',
+			payload: [{ id: '4156', subscribed: true }],
+		});
+	});
+
+	test('returns 503 when updating the newsletter fails', async () => {
+		mockRequestStateHasOAuthTokens.mockReturnValue(true);
+		mockUpdateNewsletters.mockRejectedValue(new Error('idapi down'));
+
+		const response = await request(getApp())
+			.post('/welcome/onboarding/newsletter')
+			.send({ newsletterId: '4156' });
+
+		expect(response.status).toBe(503);
 	});
 });
