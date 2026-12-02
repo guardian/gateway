@@ -52,12 +52,27 @@ const containerStyles = css`
 	grid-template-areas:
 		'header'
 		'text';
+	position: relative;
+
+	// Decorative vertical divider lines
+	&::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: ${remSpace[12]};
+		right: ${remSpace[12]};
+		border-inline: 1px solid var(--color-input-border);
+		pointer-events: none;
+		height: 100%;
+	}
 `;
 
 const headerStyles = css`
 	background-color: var(--color-header-background);
 	width: 100%;
 	grid-area: header;
+	padding: 0 ${remSpace[12]};
 `;
 
 const pageHeaderStyles = css`
@@ -119,7 +134,6 @@ export const WideHeaderLayout = ({
 }: WideHeaderLayoutProps) => {
 	return (
 		<>
-			{/* This will be changed back to getTheme('onboarding') once we have an onboarding dark theme */}
 			{getTheme('onboarding')}
 			<div css={containerStyles}>
 				<div css={headerStyles}>
