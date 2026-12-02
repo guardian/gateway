@@ -55,16 +55,18 @@ const containerStyles = css`
 	position: relative;
 
 	// Decorative vertical divider lines
-	&::after {
-		content: '';
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		left: ${remSpace[12]};
-		right: ${remSpace[12]};
-		border-inline: 1px solid var(--color-input-border);
-		pointer-events: none;
-		height: 100%;
+	${from.tablet} {
+		&::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: ${remSpace[12]};
+			right: ${remSpace[12]};
+			border-inline: 1px solid var(--color-input-border);
+			pointer-events: none;
+			height: 100%;
+		}
 	}
 `;
 
