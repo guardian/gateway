@@ -5,6 +5,9 @@ import { Button, Hide } from '@guardian/source/react-components';
 const buttonStyles = css`
 	background-color: var(--color-onboarding-card-cta-background);
 	color: var(--color-onboarding-card-cta-text);
+	&:hover {
+		background-color: var(--color-button-primary-background-hover);
+	}
 `;
 
 interface OnboardingButtonProps {
