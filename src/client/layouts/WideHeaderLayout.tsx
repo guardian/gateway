@@ -55,7 +55,7 @@ const containerStyles = css`
 	position: relative;
 
 	// Decorative vertical divider lines
-	${from.tablet} {
+	${from.desktop} {
 		&::after {
 			content: '';
 			position: absolute;
@@ -74,7 +74,9 @@ const headerStyles = css`
 	background-color: var(--color-header-background);
 	width: 100%;
 	grid-area: header;
-	padding: 0 ${remSpace[12]};
+	${from.desktop} {
+		padding: 0 ${remSpace[12]};
+	}
 `;
 
 const pageHeaderStyles = css`
