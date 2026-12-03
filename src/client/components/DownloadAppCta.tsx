@@ -78,6 +78,9 @@ const appleStoreButtonStyles = css`
 	justify-content: flex-end;
 `;
 
+const QRCaption = css`
+	color: var(--color-text);
+`;
 const DownloadButton = ({ appName }: DownloadButtonProps) => {
 	return (
 		<>
@@ -164,7 +167,7 @@ const QrCode = ({ appName }: QrCodeProps) => {
 					alt={`Scan to get the Guardian ${appName === 'Feast' ? 'Feast' : ''} app`}
 					src={appName === 'Guardian' ? GUARDIAN_QR_CODE : FEAST_QR_CODE}
 				/>
-				<figcaption>Scan to get the App</figcaption>
+				<figcaption css={QRCaption}>Scan to get the App</figcaption>
 			</figure>
 		</div>
 	);

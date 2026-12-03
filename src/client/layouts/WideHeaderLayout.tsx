@@ -1,5 +1,5 @@
 import React from 'react';
-import { OnboardingFlowLightTheme } from '../styles/Theme';
+import { getTheme } from '../styles/Theme';
 import { css } from '@emotion/react';
 import { CONTAINER_GAP, LAYOUT_WIDTH_NARROW } from '../models/Style';
 import {
@@ -47,18 +47,36 @@ const sharedMaxWidth = css`
 `;
 const containerStyles = css`
 	display: grid;
-	// grid-template-columns: repeat(5, 1fr);
 	grid-template-columns: 1fr;
 	grid-template-rows: auto 1fr;
 	grid-template-areas:
 		'header'
 		'text';
+	position: relative;
+
+	// Decorative vertical divider lines
+	${from.desktop} {
+		&::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: ${remSpace[12]};
+			right: ${remSpace[12]};
+			border-inline: 1px solid var(--color-input-border);
+			pointer-events: none;
+			height: 100%;
+		}
+	}
 `;
 
 const headerStyles = css`
 	background-color: var(--color-header-background);
 	width: 100%;
 	grid-area: header;
+	${from.desktop} {
+		padding: 0 ${remSpace[12]};
+	}
 `;
 
 const pageHeaderStyles = css`
@@ -110,7 +128,7 @@ const imageWrapper = css`
 export const WideHeaderLayout = ({
 	pageHeader,
 	leadText,
-	imageId,
+	imageId = 'welcome',
 	children,
 	successOverride,
 	errorOverride,
@@ -120,8 +138,7 @@ export const WideHeaderLayout = ({
 }: WideHeaderLayoutProps) => {
 	return (
 		<>
-			{/* This will be changed back to getTheme('onboarding') once we have an onboarding dark theme */}
-			<OnboardingFlowLightTheme />
+			{getTheme('onboarding')}
 			<div css={containerStyles}>
 				<div css={headerStyles}>
 					<MinimalHeader />

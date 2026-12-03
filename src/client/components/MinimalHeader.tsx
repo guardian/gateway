@@ -1,5 +1,5 @@
 import React from 'react';
-import { from, palette, remSpace } from '@guardian/source/foundations';
+import { from, remSpace, palette } from '@guardian/source/foundations';
 import { css } from '@emotion/react';
 import { SvgGuardianLogo } from '@guardian/source/react-components';
 

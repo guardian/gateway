@@ -2,7 +2,7 @@ import React from 'react';
 import { Global, css } from '@emotion/react';
 import { palette } from '@guardian/source/foundations';
 
-export type OverrideTheme = 'iframe-light' | 'onboarding-light';
+export type OverrideTheme = 'iframe-light' | 'onboarding';
 const lightTheme = css`
 	--color-background: ${palette.neutral[100]};
 	--color-logo: ${palette.brand[400]};
@@ -83,11 +83,41 @@ const iframeLightTheme = css`
 const onboardingFlowLightTheme = css`
 	${lightTheme}
 	--color-background: ${palette.neutral[97]};
-	--color-header-text: white;
-	--color-logo: white;
+	--color-header-text: ${palette.neutral[100]};
+	--color-logo: ${palette.neutral[100]};
 	--color-input-text: ${palette.neutral[7]};
 	--color-input-label: ${palette.neutral[7]};
 	--color-header-background: ${palette.brand[400]};
+	--color-onboarding-section-background: ${palette.neutral[100]};
+
+	--color-onboarding-card-cta-text: ${palette.neutral[100]};
+	--color-onboarding-card-cta-background: ${palette.brand[400]};
+	--color-onboarding-card-cta-border: ${palette.brand[400]};
+
+	--color-onboarding-newsletter-modal-button-text: ${palette.brand[400]};
+	--color-onboarding-newsletter-modal-button-background: ${palette.neutral[100]};
+	--color-onboarding-newsletter-modal-button-border: 1px solid
+		${palette.brand[400]};
+`;
+
+const onboardingFlowDarkTheme = css`
+	${darkTheme}
+	--color-background: ${palette.neutral[7]};
+	--color-header-text: ${palette.neutral[100]};
+	--color-logo: ${palette.neutral[100]};
+	--color-input-text: ${palette.neutral[86]};
+	--color-input-label: ${palette.neutral[86]};
+	--color-header-background: ${palette.neutral[10]};
+	--color-onboarding-section-background: ${palette.neutral[10]};
+
+	--color-onboarding-card-background: ${palette.neutral[20]};
+	--color-onboarding-card-cta-background: ${palette.neutral[100]};
+	--color-onboarding-card-cta-text: ${palette.brand[400]};
+
+	--color-onboarding-newsletter-modal-button-text: ${palette.neutral[100]};
+	--color-onboarding-newsletter-modal-button-background: ${palette.neutral[10]};
+	--color-onboarding-newsletter-modal-button-border: 1px solid
+		${palette.neutral[100]};
 `;
 
 export const Theme = () => {
@@ -135,12 +165,16 @@ export const IframeLightTheme = () => {
 	);
 };
 
-export const OnboardingFlowLightTheme = () => {
+export const OnboardingFlowTheme = () => {
 	return (
 		<Global
 			styles={css`
 				:root {
 					${onboardingFlowLightTheme}
+
+					@media (prefers-color-scheme: dark) {
+						${onboardingFlowDarkTheme}
+					}
 				}
 
 				body {
@@ -153,6 +187,9 @@ export const OnboardingFlowLightTheme = () => {
 				html.light-theme {
 					${onboardingFlowLightTheme}
 				}
+				html.dark-theme {
+					${onboardingFlowDarkTheme}
+				}
 			`}
 		/>
 	);
@@ -162,8 +199,8 @@ export const getTheme = (overrideTheme?: OverrideTheme) => {
 	switch (overrideTheme) {
 		case 'iframe-light':
 			return <IframeLightTheme />;
-		case 'onboarding-light':
-			return <OnboardingFlowLightTheme />;
+		case 'onboarding':
+			return <OnboardingFlowTheme />;
 		default:
 			return <Theme />;
 	}
